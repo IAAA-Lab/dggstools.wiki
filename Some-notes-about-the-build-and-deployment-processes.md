@@ -13,8 +13,16 @@ git push origin VERSION_YOU_WANT
 ```
 
 2. Wait for the CI to finish. The `whl` (built distribution package) and `tar.gz` (source distribution package) files should be in the releases in GitHub. 
-3. You can now upload them to pypi (**document this process and, when it is clear, automate**).
-4. Now you should increment the `version` value in pyproject.toml.
+3. You can now upload them to testpypi and install from there to make sure it works:
+
+  1. Configure you .pypirc file with the proper API token in your $HOME (see <https://test.pypi.org/help/#apitoken>).
+  2. Make sure you have your `tar.gz` and `whl` files (and nothing else) in the `dist` folder.
+  3. Make sure you have twine installed (it is included in the `requirements_dev.txt`).
+  4. `python3 -m twine upload --repository testpypi dist/*`
+
+4. If it works, you can now upload to the pypi register.
+
+5. Now you should increment the `version` value in pyproject.toml.
 
 
 
