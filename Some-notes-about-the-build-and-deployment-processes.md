@@ -26,7 +26,7 @@ git push origin VERSION_YOU_WANT
 5. Now you should increment the `version` value in pyproject.toml.
 
 ## Notes, gotchas, issues...
-- Fiona has binary dependencies on GDAL. Fiona has wheel packages in pypi that include those, but not for every environment. For example, to make `pip install dggstools` work immediately on Ubuntu 24.04 we had to bump the fiona version we were using (which worked fine in Ubuntu 22.04). Something similar happened to matplotlib and possibly other packages.
+- Fiona has binary dependencies on GDAL. Fiona has wheel packages in pypi that include those, but not for every environment. For example, to make `pip install dggstools` work immediately on Ubuntu 24.04 we had to bump the fiona version we were using (which worked fine in Ubuntu 22.04). Something similar happens with matplotlib, shapely and possibly other packages.
 
 
 
