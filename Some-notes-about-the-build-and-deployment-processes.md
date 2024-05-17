@@ -33,8 +33,6 @@ git push origin VERSION_YOU_WANT
   - Make sure to have a `.pypirc` file in your `$HOME` with the required tokens for pypi, and use twine as before (but without specifying the registry).
   - **Including this step in the CI is pending work**.
 
-9. Now you should increment the `version` value in pyproject.toml so the following alpha releases have updated version numbers.
-
 ## Notes, gotchas, issues...
 - Fiona has binary dependencies on GDAL. Fiona has wheel packages in pypi that include those, but not for every environment. For example, to make `pip install dggstools` work immediately on Ubuntu 24.04 we had to bump the fiona version we were using (which worked fine in Ubuntu 22.04). Something similar happens with matplotlib, shapely and possibly other packages.
 
