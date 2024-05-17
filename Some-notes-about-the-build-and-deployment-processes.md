@@ -1,6 +1,6 @@
 # Build, package and deploy
 
-Alpha versions are automatically packaged and released in GitHub releases for each successful build (see `ci.yml`). The corresponding commits are automatically tagged. The version includes a base version (e.g. `0.1.0`) which is defined in `pyproject.toml`, an a and a date as YYYYMMDDHHMM (e.g. `0.1.0a202405100000').
+Alpha versions are automatically packaged and released in GitHub releases for each successful build (see `ci.yml`). The corresponding commits are automatically tagged. The version includes a base version (e.g. `0.1.0`) which is defined in `pyproject.toml`, an a and a date as YYYYMMDDHHMM (e.g. `0.1.0a202405100000`).
 
 Stable versions (those intended for publishing on pypi) are generated when a commit tagged with a version starting with 0 or 1 is pushed (see `ci-stable-release.yml`). 
 
@@ -15,6 +15,7 @@ If you want to release a stable version:
 4. Upload to test-pypi and install from there:
   - Make sure you have your `tar.gz` and `whl` files (and nothing else) in the `dist` folder.
   - Make sure you have twine installed (it is included in the `requirements_dev.txt`).
+  - We are using twine. Make sure you have a `.pypirc` file in your `$HOME` with the required tokens for test-pypi.
   - `python3 -m twine upload --repository testpypi dist/*`
   - Spin up a clean VM (optional), create a virtual env, source it and install: `python3 -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple dggstools`. The --extra-index-url allows the dependencies of dggstools to be installed from pypi while dggstools is itself deployed in test-pypi (test-pypi does not have the required deps).
 
@@ -29,7 +30,8 @@ git push origin VERSION_YOU_WANT
 7. Wait for the CI to finish. The `whl` (built distribution package) and `tar.gz` (source distribution package) files should be in the releases in GitHub. 
 
 8. If it works, you can now upload those two files to the pypi register. 
-  - Including this step in the CI is pending work.
+  - Make sure to have a `.pypirc` file in your `$HOME` with the required tokens for pypi, and use twine as before (but without specifying the registry).
+  - **Including this step in the CI is pending work**.
 
 9. Now you should increment the `version` value in pyproject.toml so the following alpha releases have updated version numbers.
 
